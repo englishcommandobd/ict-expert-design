@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="lite">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICT Expert CMS — শিক্ষক ও অ্যাডমিন প্যানেল</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html[data-theme=lite]{--bg:linear-gradient(160deg,#E7F0FF 0%,#F8FAFF 45%,#DCE8FF 100%);--card:rgba(255,255,255,.68);--bd:rgba(255,255,255,.95);--line:rgba(23,71,201,.12);--tx:#0E1B3D;--mu:#4F5C7A;--chip:rgba(23,71,201,.09);--a:#2A5FE8;--ag:linear-gradient(135deg,#2F6BFF,#1747C9);--b:#1747C9;--hi:#8F5A00;--hiF:#FFC933;--ok:#0F7A45;--live:#C42614;--side:rgba(255,255,255,.62);--sh:0 10px 30px rgba(23,71,201,.10),inset 0 1px 0 rgba(255,255,255,.9);--g1:rgba(77,124,255,.34);--g2:rgba(255,201,51,.26);--g3:rgba(196,38,20,.10);--hd:rgba(255,255,255,.85)}
+html[data-theme=dark]{--bg:linear-gradient(160deg,#0B1B45 0%,#091129 55%,#10204F 100%);--card:rgba(255,255,255,.07);--bd:rgba(255,255,255,.15);--line:rgba(255,255,255,.12);--tx:#F2F6FF;--mu:#AEBBE0;--chip:rgba(255,255,255,.1);--a:#2A5BE0;--ag:linear-gradient(135deg,#3068EA,#2250D0);--b:#8FB0FF;--hi:#FFC933;--hiF:#FFC933;--ok:#6FE3A5;--live:#FF7B66;--side:rgba(14,26,66,.66);--sh:0 10px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);--g1:rgba(61,108,255,.45);--g2:rgba(255,201,51,.14);--g3:rgba(210,58,38,.18);--hd:rgba(14,26,66,.7)}
+body{font-family:"Times New Roman",Times,"Kalpurush",serif;color:var(--tx);background:var(--bg);background-attachment:fixed;min-height:100vh;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(520px 420px at 14% 6%,var(--g1),transparent 70%),radial-gradient(560px 460px at 96% 30%,var(--g2),transparent 70%),radial-gradient(600px 500px at 30% 100%,var(--g3),transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{position:relative;display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.glass{background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:22px}
+aside{position:sticky;top:0;height:100vh;padding:18px 14px;background:var(--side);border-right:1px solid var(--bd);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.logo b{width:40px;height:40px;border-radius:13px;background:var(--ag);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 16px rgba(23,71,201,.3)}
+.logo div{font-size:18px;font-weight:700;line-height:1.1}.logo small{display:block;font-size:13px;color:var(--mu);font-weight:400}
+.nv{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:15px;font-size:16.5px;font-weight:700;color:var(--mu);text-align:left;width:100%}
+.nv svg{font-size:21px}
+.nv:hover{background:var(--chip)}
+.nv.on{background:var(--ag);color:#fff;box-shadow:0 6px 16px rgba(23,71,201,.28),inset 0 1px 0 rgba(255,255,255,.3)}
+.nv em{margin-left:auto;font-style:normal;font-size:13px;background:var(--live);color:#fff;border-radius:99px;padding:0 8px}
+.sbot{margin-top:auto}
+main{padding:20px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.top h1{font-size:28px;line-height:1.1}.top p{color:var(--mu);font-size:15px}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;min-width:280px;border-radius:99px;color:var(--mu)}
+.search input{border:0;background:none;outline:0;font:inherit;color:var(--tx);width:100%}
+.ibtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;color:var(--b);position:relative}
+.ibtn i{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--live)}
+.me{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:99px;font-weight:700}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ag);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.av.y{background:linear-gradient(135deg,#FFC933,#E39B00);color:#2A1C00}.av.r{background:linear-gradient(135deg,#E5533D,#B91E0C)}.av.g{background:linear-gradient(135deg,#2DB373,#0F7A45)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:99px;background:var(--ag);color:#fff;font-weight:700;font-size:16px;box-shadow:0 6px 16px rgba(23,71,201,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.gh{background:var(--card);color:var(--tx);box-shadow:none;border:1px solid var(--bd)}
+.btn.sm{height:36px;padding:0 14px;font-size:14.5px}
+.grid{display:grid;gap:16px}.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}.c5{grid-template-columns:repeat(5,1fr)}.c-2-1{grid-template-columns:2fr 1fr}.c-3-2{grid-template-columns:3fr 2fr}
+.pad{padding:18px 20px}
+.h{font-size:19px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:12px}.h small{margin-left:auto;font-weight:400;color:var(--mu);font-size:14px}
+.kpi{padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi .ic{width:42px;height:42px;border-radius:14px;background:var(--chip);color:var(--b);display:grid;place-items:center;font-size:22px;margin-bottom:6px}
+.kpi .ic.y{color:var(--hi)}.kpi .ic.g{color:var(--ok)}.kpi .ic.r{color:var(--live)}
+.kpi b{font-size:32px;line-height:1}.kpi span{color:var(--mu);font-size:15px}.kpi u{text-decoration:none;font-size:14px;font-weight:700;color:var(--ok)}
+.mu{color:var(--mu)}.bl{color:var(--b)}.okc{color:var(--ok)}.rd{color:var(--live)}.hic{color:var(--hi)}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:2px 11px;font-size:14px;font-weight:700;background:var(--chip);color:var(--b);white-space:nowrap}
+.chip.g{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}.chip.r{color:var(--live);background:color-mix(in srgb,var(--live) 14%,transparent)}.chip.y{color:var(--hi);background:color-mix(in srgb,var(--hiF) 22%,transparent)}
+.bar{height:8px;border-radius:9px;background:var(--chip);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2F6BFF,#4DA3FF)}.bar i.g{background:linear-gradient(90deg,#0F9B58,#3FD08A)}.bar i.r{background:linear-gradient(90deg,#D23A26,#FF8A73)}.bar i.y{background:linear-gradient(90deg,#E39B00,#FFC933)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;color:var(--mu);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:middle}
+tr:last-child td{border:0}
+tbody tr.clk{cursor:pointer}tbody tr.clk:hover{background:var(--chip)}
+.who{display:flex;align-items:center;gap:10px;font-weight:700}.who small{display:block;color:var(--mu);font-weight:400;font-size:13.5px}
+.tabs{display:flex;gap:6px;padding:5px;border-radius:99px;width:fit-content;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{padding:8px 18px;border-radius:99px;font-weight:700;font-size:15.5px;color:var(--mu)}
+.tabs button.on{background:var(--ag);color:#fff;box-shadow:0 5px 14px rgba(23,71,201,.28)}
+.tl{position:relative;padding-left:26px}.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.ev{position:relative;padding:8px 0 14px}.ev::before{content:"";position:absolute;left:-23px;top:13px;width:12px;height:12px;border-radius:50%;background:var(--b);box-shadow:0 0 0 4px var(--chip)}
+.ev.g::before{background:var(--ok)}.ev.r::before{background:var(--live)}.ev.y::before{background:var(--hiF)}
+.ev b{font-size:16px}.ev p{color:var(--mu);font-size:14.5px}.ev time{float:right;color:var(--mu);font-size:13.5px}
+.heat{display:grid;grid-template-columns:repeat(15,1fr);gap:5px}.heat i{aspect-ratio:1;border-radius:6px;background:var(--chip)}.heat i.l1{background:rgba(47,107,255,.3)}.heat i.l2{background:rgba(47,107,255,.55)}.heat i.l3{background:#2F6BFF}
+.tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--chip)}
+.tile b{display:block}
+.ring{position:relative;display:grid;place-items:center;flex:none}.ring svg{position:absolute;inset:0;transform:rotate(-90deg)}.ring div{position:relative;text-align:center;line-height:1.05}.ring small{display:block;color:var(--mu);font-size:13px}
+.mcq{padding:14px 16px;border-radius:16px;background:var(--chip);margin-bottom:10px}
+.mcq .o{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.mcq .o span{padding:3px 12px;border-radius:99px;background:var(--card);font-size:14.5px;border:1px solid var(--line)}.mcq .o .w{border-color:var(--live);color:var(--live);font-weight:700}.mcq .o .c{border-color:var(--ok);color:var(--ok);font-weight:700}
+.drop{border:2px dashed color-mix(in srgb,var(--b) 50%,transparent);border-radius:20px;padding:30px;text-align:center;background:var(--chip)}
+.drop .ic{width:64px;height:64px;margin:0 auto 10px;border-radius:20px;background:var(--ag);color:#fff;display:grid;place-items:center;font-size:30px}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--chip);position:relative;flex:none;border:1px solid var(--line)}.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mu);transition:.2s}.sw.on{background:var(--ag)}.sw.on::after{left:23px;background:#fff}
+.set{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.set:last-child{border:0}.set div{flex:1}.set small{display:block;color:var(--mu);font-size:14px}
+.paper{height:300px;border-radius:16px;background:var(--chip);position:relative;padding:20px}
+.paper div.l{height:9px;border-radius:5px;background:var(--line);margin-bottom:17px}
+.paper .m1,.paper .m2{position:absolute;border-radius:9px}.paper .m1{left:20px;top:44px;width:62%;height:24px;border:2.5px solid var(--live)}.paper .m2{left:20px;top:112px;width:44%;height:24px;border:2.5px solid #E39B00}
+.pg{display:none}.pg.on{display:block}
+.legend{display:flex;gap:14px;font-size:14px;color:var(--mu)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--b);font-weight:700;margin-bottom:12px}
+@media (max-width:1150px){.app{grid-template-columns:76px 1fr}aside .t,.logo div,.nv em{display:none}.c4,.c5{grid-template-columns:repeat(2,1fr)}.c-2-1,.c-3-2,.c3{grid-template-columns:1fr}}
+
+/* v5 */
+html[data-theme=lite]{--ag:linear-gradient(135deg,#2F6BFF,#5A4FF0);--g1:rgba(77,124,255,.42);--g2:rgba(255,138,61,.3)}
+html[data-theme=dark]{--ag:linear-gradient(135deg,#3068EA,#5648E0)}
+body::before{background:radial-gradient(560px 440px at 12% 4%,var(--g1),transparent 70%),radial-gradient(520px 440px at 100% 10%,rgba(123,92,255,.28),transparent 70%),radial-gradient(560px 460px at 98% 60%,var(--g2),transparent 70%),radial-gradient(620px 520px at 20% 100%,rgba(232,62,140,.22),transparent 70%)}
+.glass{border-radius:28px;backdrop-filter:blur(28px) saturate(1.9);-webkit-backdrop-filter:blur(28px) saturate(1.9);box-shadow:0 14px 36px rgba(40,60,140,.12),inset 0 1.5px 0 rgba(255,255,255,.85)}
+html[data-theme=dark] .glass{box-shadow:0 14px 36px rgba(0,0,0,.38),inset 0 1.5px 0 rgba(255,255,255,.18)}
+.btn,.nv.on,.tabs button.on{box-shadow:0 10px 22px rgba(70,80,240,.34),inset 0 1.5px 0 rgba(255,255,255,.45)}
+.kpi .ic{color:#fff;background:linear-gradient(145deg,#2F6BFF,#5A4FF0);box-shadow:0 6px 14px rgba(70,80,240,.3),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.kpi .ic.y{background:linear-gradient(145deg,#FFD54A,#F2A100);color:#3A2600}.kpi .ic.g{background:linear-gradient(145deg,#2DC98A,#0E9460)}.kpi .ic.r{background:linear-gradient(145deg,#FF6B5B,#D62F3F)}
+.c4>.kpi:nth-child(2) .ic:not(.y):not(.g):not(.r),.c5>.kpi:nth-child(2) .ic{background:linear-gradient(145deg,#FF5C9E,#D62E7C)}
+.c5>.kpi:nth-child(5) .ic{background:linear-gradient(145deg,#35C4E8,#1388C4)}
+.bar i{background:linear-gradient(90deg,#2F6BFF,#7B5CFF 55%,#E83E8C)}.bar i.g{background:linear-gradient(90deg,#0F9B58,#3FD08A)}.bar i.r{background:linear-gradient(90deg,#D23A26,#FF8A73)}.bar i.y{background:linear-gradient(90deg,#E39B00,#FFC933)}
+.glass.kpi:nth-child(1){background:linear-gradient(145deg,rgba(77,124,255,.24),var(--card))}.glass.kpi:nth-child(2){background:linear-gradient(145deg,rgba(255,92,158,.2),var(--card))}.glass.kpi:nth-child(3){background:linear-gradient(145deg,rgba(45,201,138,.22),var(--card))}.glass.kpi:nth-child(4){background:linear-gradient(145deg,rgba(255,154,77,.24),var(--card))}.glass.kpi:nth-child(5){background:linear-gradient(145deg,rgba(53,196,232,.22),var(--card))}
+
+/* v6 navy glass buttons */
+html[data-theme=lite]{--ag:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 52%),linear-gradient(135deg,#1F4296,#0C1F52)}
+html[data-theme=dark]{--ag:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 52%),linear-gradient(135deg,#2D5BCB,#17358A)}
+.btn{border-radius:14px;border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 22px rgba(12,31,82,.35),inset 0 1.5px 0 rgba(255,255,255,.55)}
+.btn.sm{border-radius:12px}.btn.gh{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8)}
+html[data-theme=dark] .btn.gh{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04))}
+.nv{border-radius:14px}.nv.on,.tabs button.on{border:1px solid rgba(255,255,255,.35);box-shadow:0 8px 18px rgba(12,31,82,.3),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.av{background:linear-gradient(145deg,#2A55B8,#0C1F52)}.av.y{background:linear-gradient(135deg,#FFC933,#E39B00)}.av.r{background:linear-gradient(135deg,#E5533D,#B91E0C)}.av.g{background:linear-gradient(135deg,#2DB373,#0F7A45)}
+
+/* v7 deeper */
+html[data-theme=lite]{--bg:linear-gradient(160deg,#C9DAFF 0%,#E3ECFF 45%,#B9CCF8 100%);--card:rgba(255,255,255,.5);--tx:#0A1638;--mu:#42507A;--chip:rgba(20,48,111,.12);--b:#143BB0;--line:rgba(20,48,111,.16);--side:rgba(255,255,255,.5);--g1:rgba(40,90,240,.55);--g2:rgba(240,110,30,.4);--ag:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 52%),linear-gradient(135deg,#17378A,#07153D)}
+html[data-theme=dark]{--bg:linear-gradient(160deg,#07143A 0%,#050B20 55%,#0A1840 100%);--g1:rgba(30,90,255,.6)}
+html[data-theme=lite] .glass{background:linear-gradient(160deg,rgba(255,255,255,.68),rgba(255,255,255,.3));backdrop-filter:blur(32px) saturate(2.2);-webkit-backdrop-filter:blur(32px) saturate(2.2);box-shadow:0 16px 38px rgba(15,40,120,.2),inset 0 2px 0 rgba(255,255,255,.95)}
+html[data-theme=dark] .glass{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04))}
+.kpi .ic{background:linear-gradient(145deg,#1E5BEF,#4A2FD0)}.kpi .ic.y{background:linear-gradient(145deg,#FFC21A,#E08A00)}.kpi .ic.g{background:linear-gradient(145deg,#12B374,#07784C)}.kpi .ic.r{background:linear-gradient(145deg,#F0463A,#B3132B)}
+.c4>.kpi:nth-child(2) .ic:not(.y):not(.g):not(.r),.c5>.kpi:nth-child(2) .ic{background:linear-gradient(145deg,#F0307E,#B3105F)}.c5>.kpi:nth-child(5) .ic{background:linear-gradient(145deg,#1EA8DD,#0A6EA8)}
+html[data-theme=lite] .glass.kpi:nth-child(1){background:linear-gradient(145deg,rgba(30,91,239,.34),rgba(255,255,255,.35))}html[data-theme=lite] .glass.kpi:nth-child(2){background:linear-gradient(145deg,rgba(240,48,126,.3),rgba(255,255,255,.35))}html[data-theme=lite] .glass.kpi:nth-child(3){background:linear-gradient(145deg,rgba(18,179,116,.32),rgba(255,255,255,.35))}html[data-theme=lite] .glass.kpi:nth-child(4){background:linear-gradient(145deg,rgba(255,122,31,.34),rgba(255,255,255,.35))}html[data-theme=lite] .glass.kpi:nth-child(5){background:linear-gradient(145deg,rgba(30,168,221,.32),rgba(255,255,255,.35))}
+.bar i{background:linear-gradient(90deg,#1E5BEF,#6A3FE0 55%,#D81B7A)}
+
+/* v8 */
+html[data-theme=lite]{--ag:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0) 50%),linear-gradient(135deg,#1D43A0,#10296B)}
+html[data-theme=dark]{--ag:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0) 50%),linear-gradient(135deg,#2A58C8,#173A94)}
+.glass{border:1px solid rgba(255,255,255,.6);border-radius:22px}
+html[data-theme=lite] .glass{box-shadow:0 6px 18px rgba(15,40,120,.10),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme=dark] .glass{border-color:rgba(255,255,255,.14);box-shadow:0 8px 22px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1)}
+.btn,.nv.on,.tabs button.on{border:1px solid rgba(255,255,255,.22);box-shadow:0 6px 14px rgba(16,41,107,.26),inset 0 1px 0 rgba(255,255,255,.28)}
+.kpi .ic{box-shadow:0 4px 10px rgba(30,50,140,.2),inset 0 1px 0 rgba(255,255,255,.45)}
+body{font-size:15.5px}.top h1{font-size:25px}.h{font-size:17.5px}.kpi b{font-size:28px}td{font-size:15px}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+ <div class="logo"><b id="lg"></b><div>ICT Expert<small>শিক্ষক প্যানেল</small></div></div>
+ <div id="nav" style="display:flex;flex-direction:column;gap:4px"></div>
+ <div class="sbot"><button class="nv" id="theme"></button></div>
+</aside>
+<main>
+ <div class="top"><div><h1 id="ttl"></h1><p id="sub"></p></div>
+  <label class="search glass"><span id="sI"></span><input placeholder="শিক্ষার্থী খোঁজো (নাম বা নম্বর)"></label>
+  <button class="ibtn glass" id="bell"></button>
+  <div class="me glass"><span class="av">আ</span>আরিফ স্যার</div></div>
+ <div id="pages"></div>
+</main>
+</div>
+<script>
+const P={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',users:'M16 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M18 14a6 6 0 014 7M8 11a4 4 0 100-8',video:'M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1zM10 9l5 3-5 3z',bank:'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4',check:'M9 12l2 2 4-4M12 3a9 9 0 100 18 9 9 0 000-18',exam:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',chat:'M4 5h16v11H9l-5 4z',live:'M12 12m-2 0a2 2 0 104 0M7 7a7 7 0 000 10M17 7a7 7 0 010 10',gear:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',search:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',bell:'M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4',moon:'M20 14A8 8 0 0110 4a8 8 0 1010 10z',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',up:'M12 16V4M6 10l6-6 6 6M4 20h16',back:'M15 5l-7 7 7 7',book:'M4 5a2 2 0 012-2h13v17H6a2 2 0 00-2 2zM4 19',spark:'M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',flame:'M12 3c1 4 5 5 5 10a5 5 0 01-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z',star:'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',doc:'M6 3h8l4 4v14H6zM14 3v4h4',plus:'M12 5v14M5 12h14',dl:'M12 4v12M6 12l6 6 6-6M4 20h16',x:'M6 6l12 12M18 6L6 18',flag:'M5 3v18M5 4h12l-2 4 2 4H5',msg:'M4 5h16v11H9l-5 4z',img:'M4 5h16v14H4zM8 10a1.5 1.5 0 100-3M4 17l5-5 4 4 3-3 4 4'};
+const I=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="font-size:${s}px"`:''}><path d="${P[n]||''}"/></svg>`;
+const bn=x=>String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const CH=['তথ্য ও যোগাযোগ প্রযুক্তি','ডেটা কমিউনিকেশন ও নেটওয়ার্কিং','সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস','ওয়েব ডিজাইন ও HTML','প্রোগ্রামিং ভাষা','ডেটাবেজ ম্যানেজমেন্ট'];
+const VN=[19,12,17,13,5,13];
+const ST=[
+ ['আরিফা রহমান','০১৭১২ ৩৪৫ ৬৭৮',73,68,5,'আজ ১০:২০','g'],['সাকিব হাসান','০১৮১১ ২২২ ৯০১',81,74,2,'আজ ০৯:০৫','y'],['তানিয়া আক্তার','০১৯২২ ৫৫৫ ১২০',64,59,18,'গতকাল','g'],['রাকিব উদ্দিন','০১৫৫৫ ৭৭৭ ৩৪২',38,41,64,'৩ দিন আগে','r'],
+ ['নুসরাত জাহান','০১৭৭৭ ১২১ ৮৮৮',90,86,1,'আজ ০৮:৪০','g'],['মাহফুজ আলম','০১৬১৬ ৩০৩ ৪৪৪',57,52,31,'গতকাল','y'],['ফারজানা ইয়াসমিন','০১৩১৩ ৯৯৯ ০১২',69,63,12,'আজ ০৭:৫০','g'],['ইমরান খান','০১৪৪৪ ১১১ ২৩৪',22,35,96,'৭ দিন আগে','r'],
+ ['সুমাইয়া ইসলাম','০১৮৮৮ ৪৪৪ ৫৫৬',77,71,4,'আজ ১১:০০','y'],['আশিক মাহমুদ','০১৭০০ ৬৬৬ ৭৮৯',49,47,44,'২ দিন আগে','g']];
+const AV=['','y','r','g'];
+const ini=n=>n[0];
+const ring=(sz,w,p,c1,c2)=>{const r=(sz-w)/2,C=2*Math.PI*r;return `<svg width="${sz}" height="${sz}"><defs><linearGradient id="gr${sz}${p}"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="var(--chip)" stroke-width="${w}"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="url(#gr${sz}${p})" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}"/></svg>`};
+const RING=(sz,w,p,inner)=>`<div class="ring" style="width:${sz}px;height:${sz}px">${ring(sz,w,p,'#2F6BFF','#FFC933')}<div>${inner}</div></div>`;
+const KPI=(ic,c,v,l,d)=>`<div class="glass kpi"><span class="ic ${c}">${I(ic)}</span><b>${v}</b><span>${l}</span>${d?`<u>${d}</u>`:''}</div>`;
+const rnd=(s=7)=>()=>(s=(s*9301+49297)%233280)/233280;
+/* ---------- pages ---------- */
+const PG={};
+PG.home=()=>`<div class="grid c4">${KPI('users','',bn(120),'মোট শিক্ষার্থী','↑ এই সপ্তাহে ৯ জন নতুন')}${KPI('flame','y',bn(84),'আজ সক্রিয়','৭০% শিক্ষার্থী')}${KPI('check','g',bn(23),'খাতা দেখা বাকি','আজকের ১১টি')}${KPI('chat','r',bn(7),'উত্তর দেওয়া বাকি','')}</div>
+<div class="grid c-2-1" style="margin-top:16px">
+ <div class="glass pad"><div class="h">${I('flag')} দুর্বল জায়গা, সব শিক্ষার্থী মিলিয়ে<small>কম নম্বর পাওয়া টপিক</small></div>
+  ${[['ডেটাবেজ — রিলেশন',34,'r'],['নেটওয়ার্ক — টপোলজি',41,'r'],['প্রোগ্রামিং — লুপ',52,'y'],['ডেটা — সংখ্যা পদ্ধতি',63,'y'],['ওয়েব — HTML ট্যাগ',78,'g']].map(x=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${x[0]}</b><span class="mu">${bn(x[1])}% ঠিক</span></div><div class="bar mt4"><i class="${x[2]}" style="width:${x[1]}%"></i></div></div>`).join('')}</div>
+ <div class="glass pad"><div class="h">${I('clock')} এইমাত্র<small>সরাসরি</small></div>
+  <div class="tl">${[['নুসরাত জাহান','কুইজ মাস্টার, ৯০%','২ মি','g'],['সাকিব হাসান','খাতা জমা, অধ্যায় ৪','১১ মি','y'],['আরিফা রহমান','ভিডিও দেখা শেষ, ৪.৩','২৩ মি',''],['রাকিব উদ্দিন','প্রশ্ন করেছে','১ ঘণ্টা','r'],['তানিয়া আক্তার','OMR পরীক্ষা শেষ','২ ঘণ্টা','g']].map(e=>`<div class="ev ${e[3]}"><time>${e[2]}</time><b>${e[0]}</b><p>${e[1]}</p></div>`).join('')}</div></div></div>
+<div class="grid c-3-2" style="margin-top:16px">
+ <div class="glass pad"><div class="h">${I('users')} আজ কারা এগিয়ে<small><a class="bl" style="cursor:pointer" onclick="go('stu')">সবাই</a></small></div>${tbl(ST.slice(0,5))}</div>
+ <div class="glass pad"><div class="h">${I('book')} অধ্যায় ধরে গড় অগ্রগতি</div>${CH.map((c,k)=>{const p=[88,76,64,52,41,33][k];return `<div style="margin-bottom:13px"><div style="display:flex;justify-content:space-between"><b>${bn(k+1)}. ${c}</b><span class="mu">${bn(p)}%</span></div><div class="bar mt4"><i style="width:${p}%"></i></div></div>`}).join('')}</div></div>`;
+function tbl(rows){return `<table><thead><tr><th>শিক্ষার্থী</th><th>অগ্রগতি</th><th>MCQ</th><th>র‍্যাংক</th></tr></thead><tbody>${rows.map((s,k)=>`<tr class="clk" onclick="prof(${ST.indexOf(s)})"><td><div class="who"><span class="av ${AV[k%4]}">${ini(s[0])}</span><div>${s[0]}<small>${s[1]}</small></div></div></td><td style="width:26%"><div class="bar"><i style="width:${s[2]}%"></i></div></td><td>${bn(s[3])}%</td><td><b>${bn(s[4])}</b></td></tr>`).join('')}</tbody></table>`}
+PG.stu=()=>`<div class="glass pad"><div style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"><span class="chip">সবাই ${bn(120)}</span><span class="chip g">সক্রিয় ${bn(84)}</span><span class="chip y">ধীর ${bn(22)}</span><span class="chip r">ঝুঁকিতে ${bn(14)}</span><span style="margin-left:auto" class="btn sm gh">${I('dl')} তালিকা নামাও</span></div>
+<table><thead><tr><th>শিক্ষার্থী</th><th>ভিডিও দেখা</th><th>MCQ গড়</th><th>র‍্যাংক</th><th>শেষ সক্রিয়</th><th>অবস্থা</th></tr></thead><tbody>${ST.map((s,k)=>{const st=s[2]<40?['ঝুঁকিতে','r']:s[2]<60?['ধীর','y']:['ভালো','g'];return `<tr class="clk" onclick="prof(${k})"><td><div class="who"><span class="av ${AV[k%4]}">${ini(s[0])}</span><div>${s[0]}<small>${s[1]}</small></div></div></td><td style="width:20%"><div class="bar"><i class="${st[1]}" style="width:${s[2]}%"></i></div><small class="mu">${bn(Math.round(s[2]*.81))}/${bn(81)}</small></td><td>${bn(s[3])}%</td><td><b>${bn(s[4])}</b>/${bn(120)}</td><td class="mu">${s[5]}</td><td><span class="chip ${st[1]}">${st[0]}</span></td></tr>`}).join('')}</tbody></table></div>`;
+/* ---------- student profile (আমলনামা) ---------- */
+let CUR=0,TAB='সারাংশ';
+function prof(k){CUR=k;TAB='সারাংশ';show('prof')}
+PG.prof=()=>{const s=ST[CUR],r=rnd(CUR+3);
+ const days=[...Array(60)].map(()=>{const v=r();return v<.28?'':v<.55?'l1':v<.82?'l2':'l3'});
+ const head=`<a class="back" onclick="go('stu')">${I('back')} সব শিক্ষার্থী</a>
+ <div class="glass pad" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+  <span class="av ${AV[CUR%4]}" style="width:78px;height:78px;font-size:34px;border-radius:26px">${ini(s[0])}</span>
+  <div style="flex:1;min-width:220px"><div style="font-size:28px;font-weight:700;line-height:1.1">${s[0]}</div><div class="mu">${s[1]} · HSC ICT Cycle-1 · যোগ দিয়েছে ১২ নভেম্বর</div><div style="display:flex;gap:8px;margin-top:10px"><span class="chip g">${I('flame')} ${bn(12)} দিনের ধারা</span><span class="chip y">${I('star')} র‍্যাংক ${bn(s[4])}</span><span class="chip">শেষ সক্রিয় ${s[5]}</span></div></div>
+  ${RING(104,11,s[2]/100,`<b style="font-size:26px">${bn(s[2])}%</b><small>কোর্স</small>`)}
+  <div style="display:flex;flex-direction:column;gap:8px"><span class="btn sm">${I('msg')} বার্তা পাঠাও</span><span class="btn sm gh">${I('doc')} আমলনামা PDF</span></div></div>
+ <div class="grid c5" style="margin:16px 0">${KPI('video','',bn(Math.round(s[2]*.81))+'/'+bn(81),'ভিডিও দেখা','')}${KPI('exam','y',bn(s[3])+'%','MCQ গড়','')}${KPI('check','g',bn(14)+'/'+bn(18),'হোমওয়ার্ক জমা','')}${KPI('flag','r',bn(46),'মোট ভুল','এখনও ১৮টি ঠিক হয়নি')}${KPI('clock','',bn(38)+' ঘণ্টা','মোট পড়ার সময়','')}</div>
+ <div class="tabs glass">${['সারাংশ','কার্যক্রম','ভুলের খাতা','পরীক্ষা','হোমওয়ার্ক','ভিডিও'].map(t=>`<button class="${t===TAB?'on':''}" onclick="TAB='${t}';show('prof')">${t}</button>`).join('')}</div>`;
+ let body='';
+ if(TAB==='সারাংশ')body=`<div class="grid c-3-2"><div class="grid" style="align-content:start">
+  <div class="glass pad"><div class="h">${I('book')} অধ্যায় ধরে অবস্থা</div>${CH.map((c,k)=>{const p=Math.max(5,Math.min(100,Math.round(s[2]*[1.2,1.1,.95,.8,.7,.55][k])));const m=Math.max(10,Math.min(98,s[3]+[8,3,-6,-12,4,-2][k]));return `<div style="display:grid;grid-template-columns:34px 1.3fr 1fr 96px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)"><span class="av" style="width:32px;height:32px;font-size:15px">${bn(k+1)}</span><div><b>${c}</b><div class="mu" style="font-size:13.5px">${bn(Math.round(VN[k]*p/100))}/${bn(VN[k])} ভিডিও</div></div><div class="bar"><i style="width:${p}%"></i></div><span class="chip ${m<50?'r':m<65?'y':'g'}">MCQ ${bn(m)}%</span></div>`}).join('')}</div>
+  <div class="glass pad"><div class="h">${I('flame')} শেষ ৬০ দিনের পড়া<small>গাঢ় মানে বেশি</small></div><div class="heat" style="grid-template-columns:repeat(20,1fr)">${days.map(d=>`<i class="${d}"></i>`).join('')}</div></div></div>
+  <div class="grid" style="align-content:start"><div class="glass pad"><div class="h">${I('flag')} দুর্বল টপিক<small>বারবার ভুল</small></div>${[['ডেটাবেজ — রিলেশন',31,'r'],['নেটওয়ার্ক — টপোলজি',38,'r'],['প্রোগ্রামিং — লুপ',49,'y'],['সংখ্যা পদ্ধতি',58,'y']].map(x=>`<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${x[0]}</b><span class="mu">${bn(x[1])}% ঠিক</span></div><div class="bar mt4"><i class="${x[2]}" style="width:${x[1]}%"></i></div></div>`).join('')}</div>
+  <div class="glass pad"><div class="h">${I('msg')} শিক্ষকের নোট<small>শুধু শিক্ষক দেখেন</small></div><div class="tile" style="align-items:flex-start"><span class="av g" style="width:32px;height:32px">আ</span><div><b>আরিফ স্যার</b><p class="mu">নেটওয়ার্ক অধ্যায়ে আবার ক্লাস দেখতে বলা হয়েছে। পরের সপ্তাহে ছোট পরীক্ষা নেব।</p></div></div><div class="tile mt4" style="margin-top:10px;align-items:flex-start"><span class="av y" style="width:32px;height:32px">স</span><div><b>সালমা ম্যাডাম</b><p class="mu">খাতা পরিষ্কার, লিখতে সময় বেশি নেয়।</p></div></div><span class="btn sm gh" style="margin-top:12px">${I('plus')} নোট লেখো</span></div></div></div>`;
+ if(TAB==='কার্যক্রম')body=`<div class="glass pad"><div class="h">${I('clock')} সব কার্যক্রম, নতুন থেকে পুরোনো<small>ভিডিও, MCQ, খাতা, প্রশ্ন সব এক জায়গায়</small></div><div class="tl">${[['আজ ১০:২০','ভিডিও দেখা শেষ','অধ্যায় ৪ · ৪.৩ ডেটার ধরন · ১২ মিনিট','g'],['আজ ০৯:৪০','কুইজ মাস্টার','২০টি প্রশ্ন · ১৪টি ঠিক · সময় ৮ মি ৪০ সে',''],['গতকাল ২১:১০','খাতা জমা','অধ্যায় ৩ হোমওয়ার্ক · শিক্ষক দেখেছেন · ৯/১০','y'],['গতকাল ২০:৩০','প্রশ্ন করেছে','"সাবনেট মাস্ক কীভাবে বের করব?" · উত্তর পেয়েছে',''],['৪ ডিসেম্বর','OMR পরীক্ষা','মডেল টেস্ট ১ · ৩২/৪০ · র‍্যাংক ৫','g'],['৪ ডিসেম্বর','২টি প্রশ্ন বাদ দিয়েছে','নেটওয়ার্ক টপিক','r'],['৩ ডিসেম্বর','লাইভ ক্লাসে ছিল','অধ্যায় ৩ রিভিউ · ৪২ মিনিট','g'],['২ ডিসেম্বর','নোট ডাউনলোড','অধ্যায় ২ সম্পূর্ণ নোট PDF','']].map(e=>`<div class="ev ${e[3]}"><time>${e[0]}</time><b>${e[1]}</b><p>${e[2]}</p></div>`).join('')}</div></div>`;
+ if(TAB==='ভুলের খাতা')body=`<div class="grid c-3-2"><div class="glass pad"><div class="h">${I('flag')} যে MCQ ভুল হয়েছে<small>সবচেয়ে বেশি বার ভুল আগে</small></div>${[['রিলেশনাল ডেটাবেজে প্রাইমারি কী কী কাজ করে?',['ক','খ','গ','ঘ'],'গ','খ',4,'ডেটাবেজ'],['কোন টপোলজিতে একটি তার নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয়?',['ক','খ','গ','ঘ'],'ক','ঘ',3,'নেটওয়ার্ক'],['while লুপ কখন বন্ধ হয়?',['ক','খ','গ','ঘ'],'খ','ক',2,'প্রোগ্রামিং'],['(১০১১)₂ এর দশমিক মান কত?',['ক','খ','গ','ঘ'],'ঘ','গ',2,'সংখ্যা পদ্ধতি']].map(m=>`<div class="mcq"><div style="display:flex;gap:8px;align-items:flex-start"><b style="flex:1">${m[0]}</b><span class="chip r">${bn(m[4])} বার ভুল</span></div><div class="o">${m[1].map(o=>`<span class="${o===m[2]?'c':o===m[3]?'w':''}">${o}${o===m[2]?' ✓ ঠিক':o===m[3]?' ✕ তার উত্তর':''}</span>`).join('')}</div><div class="mu" style="margin-top:6px;font-size:14px">${m[5]}</div></div>`).join('')}</div>
+  <div class="grid" style="align-content:start"><div class="glass pad"><div class="h">টপিক ধরে ভুল</div>${[['ডেটাবেজ',14],['নেটওয়ার্ক',11],['প্রোগ্রামিং',9],['সংখ্যা পদ্ধতি',7],['ওয়েব',5]].map(x=>`<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between"><b>${x[0]}</b><span class="mu">${bn(x[1])}টি</span></div><div class="bar mt4"><i class="r" style="width:${x[1]*6}%"></i></div></div>`).join('')}</div>
+  <div class="glass pad"><div class="h">ভুল ও বাদ</div><div class="grid c2"><div class="tile"><div><b style="font-size:26px">${bn(46)}</b><span class="mu">মোট ভুল</span></div></div><div class="tile"><div><b style="font-size:26px">${bn(18)}</b><span class="mu">এখনও ভুল</span></div></div><div class="tile"><div><b style="font-size:26px">${bn(28)}</b><span class="mu">ঠিক করেছে</span></div></div><div class="tile"><div><b style="font-size:26px">${bn(9)}</b><span class="mu">বাদ দেওয়া</span></div></div></div></div></div></div>`;
+ if(TAB==='পরীক্ষা')body=`<div class="glass pad"><div class="h">${I('exam')} পরীক্ষার ফল<small>সময়ের সাথে</small></div><table><thead><tr><th>পরীক্ষা</th><th>তারিখ</th><th>নম্বর</th><th>সঠিক / ভুল / বাদ</th><th>র‍্যাংক</th><th></th></tr></thead><tbody>${[['মডেল টেস্ট ১','৪ ডিসেম্বর',32,28,6,4,5],['অধ্যায় ২ কুইজ','২৮ নভেম্বর',17,15,3,2,9],['অধ্যায় ১ কুইজ','২০ নভেম্বর',18,14,4,2,14],['প্র্যাকটিস সেট','১৫ নভেম্বর',24,19,4,1,21]].map(e=>`<tr><td><b>${e[0]}</b></td><td class="mu">${e[1]}</td><td><b>${bn(e[2])}</b>/${bn(e[2]>20?40:20)}</td><td><span class="okc">${bn(e[3])}</span> / <span class="rd">${bn(e[4])}</span> / <span class="mu">${bn(e[5])}</span></td><td><span class="chip y">${bn(e[6])}</span></td><td><span class="btn sm gh">OMR দেখো</span></td></tr>`).join('')}</tbody></table></div>`;
+ if(TAB==='হোমওয়ার্ক')body=`<div class="grid c-3-2"><div class="glass pad"><div class="h">${I('check')} হোমওয়ার্ক<small>${bn(14)}/${bn(18)} জমা</small></div><table><thead><tr><th>ভিডিও</th><th>ধরন</th><th>অবস্থা</th><th>নম্বর</th></tr></thead><tbody>${[['৪.৩ ডেটার ধরন','খাতা','দেখা হয়েছে','৯/১০','g'],['৪.২ ডেটা ও তথ্য','MCQ','সম্পন্ন','৮/১০','g'],['৩.৫ সাবনেট','খাতা','দেখা বাকি','—','y'],['৩.৪ আইপি ঠিকানা','MCQ','সম্পন্ন','১০/১০','g'],['৩.৩ টপোলজি','খাতা','জমা দেয়নি','—','r']].map(h=>`<tr><td><b>${h[0]}</b></td><td>${h[1]}</td><td><span class="chip ${h[4]}">${h[2]}</span></td><td><b>${h[3]}</b></td></tr>`).join('')}</tbody></table></div>
+ <div class="glass pad"><div class="h">${I('img')} সর্বশেষ খাতা</div><div class="paper">${[88,70,92,60,80,66].map(w=>`<div class="l" style="width:${w}%"></div>`).join('')}<span class="m1"></span><span class="m2"></span></div><div class="mu" style="margin-top:8px">শিক্ষক লাল দাগ দিয়েছেন, ৯/১০ দিয়েছেন</div></div></div>`;
+ if(TAB==='ভিডিও')body=`<div class="glass pad"><div class="h">${I('video')} ভিডিও কতটা দেখেছে<small>অধ্যায় ৪</small></div><table><thead><tr><th>ভিডিও</th><th>দেখা</th><th>গতি</th><th>বারবার দেখা</th><th>শেষ দেখা</th></tr></thead><tbody>${[['৪.১ ডেটা কী',100,'১×',1,'১ ডিসেম্বর'],['৪.২ ডেটা ও তথ্য',100,'১.২৫×',2,'১ ডিসেম্বর'],['৪.৩ ডেটার ধরন',100,'১×',1,'আজ'],['৪.৪ এনকোডিং',62,'১×',3,'আজ'],['৪.৫ ASCII',0,'—',0,'—']].map(v=>`<tr><td><b>${v[0]}</b></td><td style="width:26%"><div class="bar"><i class="${v[1]==100?'g':'y'}" style="width:${v[1]}%"></i></div></td><td>${v[2]}</td><td>${bn(v[3])} বার</td><td class="mu">${v[4]}</td></tr>`).join('')}</tbody></table></div>`;
+ return head+body};
+/* ---------- other pages ---------- */
+let CHSEL=3;
+const TC=[19,12,17,13,5,13];
+const TN={0:['ICT','বিশ্বগ্রাম','কৃত্রিম বুদ্ধিমত্তা','রোবটিক্স','ইন্টারনেট অফ থিংস','বিগ ডেটা','নির্ভুল কৃষি','সফটওয়্যার প্রকৌশল'],
+ 3:['HTML কী ও কেন?','ট্যাগ ও অ্যাট্রিবিউট','হেডিং ও প্যারাগ্রাফ','লিংক ও ছবি','লিস্ট ও টেবিল','ফর্ম','ওয়েব ব্রাউজার','ওয়েবসাইট পরিকল্পনা']};
+PG.vid=()=>{
+ const n=TC[CHSEL],cut=[n,n,n,9,3,0][CHSEL],names=TN[CHSEL]||[];
+ const rows=Array.from({length:Math.min(n,8)},(_,i)=>{
+  const nm=names[i]||('টপিক-'+bn(i+1)),ok=i<cut,part=i===cut;
+  const cell=(has,txt)=>has?`<span class="chip g">${I('check')} ${txt}</span>`:`<span class="btn sm gh" style="padding:0 12px">${I('plus')} যোগ</span>`;
+  return `<div style="display:grid;grid-template-columns:22px 1.5fr repeat(4,1fr) 52px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)">
+   <span class="mu" style="cursor:grab;font-size:18px">⋮⋮</span><b>${bn(i+1)}. ${nm}</b>
+   ${cell(ok||part,bn(8+i)+':'+bn(10+i*3))}${cell(ok,bn(2)+' পাতা')}${cell(ok&&i%2===0||ok&&i>1,'১টি')}${cell(ok||part,bn(20+i*3)+'টি')}
+   <span class="sw ${ok||part?'on':''}"></span></div>`}).join('');
+ const chips=CH.map((c,k)=>`<button class="chip ${k===CHSEL?'y':''}" style="cursor:pointer;border:0;padding:8px 16px;font-size:15px" onclick="CHSEL=${k};show('vid')">অধ্যায় ${bn(k+1)}</button>`).join('');
+ return `<div class="glass pad" style="display:flex;gap:14px;align-items:center;margin-bottom:16px">${I('spark')}<div style="flex:1"><b>এখানে যা বদলাবে, অ্যাপে সঙ্গে সঙ্গে বদলাবে</b><div class="mu" style="font-size:14px">কুইজের টপিক-তালিকাও এখান থেকেই তৈরি হয়। আলাদা কিছু করতে হবে না।</div></div><span class="btn sm">${I('plus')} নতুন অধ্যায়</span></div>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${chips}</div>
+ <div class="grid c-2-1"><div class="glass pad"><div class="h">${I('book')} অধ্যায় ${bn(CHSEL+1)} · ${CH[CHSEL]}<small>${bn(n)}টি টপিক</small></div>
+  <div style="display:grid;grid-template-columns:22px 1.5fr repeat(4,1fr) 52px;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)" class="mu"><span></span><span>টপিক</span><span>ভিডিও</span><span>নোট PDF</span><span>হোমওয়ার্ক</span><span>MCQ</span><span>প্রকাশ</span></div>
+  ${rows}
+  <div style="display:flex;gap:10px;margin-top:14px;align-items:center"><span class="btn sm">${I('plus')} নতুন টপিক</span><span class="mu" style="font-size:14px">${n>8?'আরও '+bn(n-8)+'টি টপিক নিচে':'টেনে এনে সাজাও'}</span></div></div>
+  <div class="grid" style="align-content:start">
+   <div class="glass pad"><div class="h">${I('video')} টপিকে যা যোগ করো<small>একবারে সব</small></div>
+    <div class="drop"><div class="ic">${I('up')}</div><b style="font-size:19px">ফাইল টেনে আনো</b><p class="mu">ভিডিও MP4, নোট PDF, প্রশ্ন PDF<br>কোন টপিকের, নিজে বুঝে নেবে</p><span class="btn" style="margin-top:12px">${I('plus')} ফাইল বাছাই</span></div></div>
+   <div class="glass pad"><div class="h">${I('flag')} অ্যাপে নিয়ম</div>${[['ভিডিও শেষ না হলে পরেরটা বন্ধ',1],['হোমওয়ার্ক জমা না দিলে পরেরটা বন্ধ',1],['ইউটিউব লোগো ও নাম ঢাকা',1],['ডাউনলোড বন্ধ',1]].map(x=>`<div class="set"><div><b>${x[0]}</b></div><span class="sw on"></span></div>`).join('')}</div>
+   <div class="glass pad"><div class="h">অ্যাপে এভাবে দেখাবে</div>${[['check','HTML কী ও কেন?','g'],['check','ট্যাগ ও অ্যাট্রিবিউট','g'],['play','হেডিং ও প্যারাগ্রাফ','y'],['lock','লিংক ও ছবি','']].map(x=>`<div class="tile" style="margin-bottom:8px"><span class="av ${x[2]}" style="width:34px;height:34px">${I(x[0]==='play'?'video':x[0]==='lock'?'flag':'check')}</span><b style="flex:1;font-size:15px">${x[1]}</b></div>`).join('')}</div>
+  </div></div>`};
+PG.bank=()=>`<div class="grid c4">${KPI('bank','',bn(8420),'মোট MCQ','')}${KPI('check','g',bn(8120),'যাচাই হয়েছে','')}${KPI('flag','y',bn(300),'যাচাই বাকি','')}${KPI('x','r',bn(12),'ত্রুটি ধরা পড়েছে','')}</div>
+<div class="grid c-2-1" style="margin-top:16px"><div class="glass pad"><div class="h">${I('bank')} অধ্যায় ধরে প্রশ্ন ব্যাংক</div>${CH.map((c,k)=>{const n=[1620,1480,1710,1390,980,1240][k];return `<div style="display:grid;grid-template-columns:34px 1.4fr 2fr 80px 90px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><span class="av" style="width:32px;height:32px;font-size:15px">${bn(k+1)}</span><b>${c}</b><div class="bar"><i style="width:${n/17.1}%"></i></div><b>${bn(n)}টি</b><span class="btn sm gh">দেখো</span></div>`}).join('')}</div>
+<div class="glass pad"><div class="drop"><div class="ic">${I('doc')}</div><b style="font-size:19px">PDF থেকে প্রশ্ন আনো</b><p class="mu">অধ্যায় বাছো, PDF দাও।<br>প্রশ্ন, ৪টি উত্তর ও সঠিক উত্তর নিজে আলাদা হবে।</p><div class="tile" style="margin:10px 0;text-align:left"><span class="mu">অধ্যায়</span><b style="margin-left:auto">৪. ডেটা ও তথ্য</b></div><span class="btn">${I('up')} PDF দাও</span></div></div></div>
+<div class="glass pad" style="margin-top:16px"><div class="h">${I('spark')} সর্বশেষ আপলোড, যাচাই করো<small>ভুল থাকলে এখানেই ঠিক করা যায়</small></div>${[['ডেটা ও তথ্য — প্রশ্ন সেট ৩.pdf',312,'যাচাই বাকি','y'],['নেটওয়ার্ক — বোর্ড প্রশ্ন.pdf',540,'প্রকাশিত','g']].map(f=>`<div class="tile" style="margin-bottom:8px"><span style="font-size:22px;color:var(--b)">${I('doc')}</span><div style="flex:1"><b>${f[0]}</b><div class="mu" style="font-size:14px">${bn(f[1])}টি প্রশ্ন পাওয়া গেছে</div></div><span class="chip ${f[3]}">${f[2]}</span><span class="btn sm gh">খোলো</span></div>`).join('')}
+<div class="mcq" style="margin-top:12px"><b>${bn(1)}. তথ্য প্রক্রিয়াকরণের ধাপ কোনটি?</b><div class="o"><span>ক. সংগ্রহ</span><span class="c">খ. সংগ্রহ → প্রক্রিয়া → আউটপুট ✓</span><span>গ. শুধু সংরক্ষণ</span><span>ঘ. শুধু প্রদর্শন</span></div></div></div>`;
+PG.hw=()=>`<div class="grid c-3-2"><div class="glass pad"><div class="h">${I('check')} খাতা দেখার সারি<small>${bn(23)}টি বাকি</small></div><div class="paper" style="height:380px">${[88,70,92,60,80,66,74,50].map(w=>`<div class="l" style="width:${w}%"></div>`).join('')}<span class="m1"></span><span class="m2"></span></div><div class="mu" style="margin-top:8px">ছবিতে দাগ দিতে পারেন, ছবি ঘোরানো ও বড় করা যায়</div></div>
+<div class="grid" style="align-content:start"><div class="glass pad"><div style="display:flex;gap:12px;align-items:center;margin-bottom:14px"><span class="av">স</span><div><b>সাকিব হাসান</b><div class="mu">অধ্যায় ৪ · ৪.৩ ডেটার ধরন</div></div></div><div class="h">নম্বর</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${[...Array(11).keys()].map(n=>`<span class="chip ${n===9?'':''}" style="${n===9?'background:var(--ag);color:#fff':''};width:38px;justify-content:center">${bn(n)}</span>`).join('')}</div><div class="h">মন্তব্য</div><div class="tile" style="min-height:70px;align-items:flex-start;color:var(--mu)">ধাপগুলো সুন্দর। শেষে &lt;/p&gt; বন্ধ করতে ভুলো না।</div><div style="display:flex;gap:8px;margin-top:14px"><span class="btn" style="flex:1;justify-content:center">${I('check')} নম্বর দাও, পরেরটা</span><span class="btn gh">বাদ</span></div></div>
+<div class="glass pad"><div class="h">সারিতে আছে</div>${ST.slice(0,4).map((s,k)=>`<div class="tile" style="margin-bottom:8px"><span class="av ${AV[k]}">${ini(s[0])}</span><div style="flex:1"><b>${s[0]}</b><div class="mu" style="font-size:13.5px">অধ্যায় ${bn(4-(k%2))}</div></div><span class="mu">${bn(k+1)} ঘণ্টা আগে</span></div>`).join('')}</div></div></div>`;
+PG.exam=()=>`<div class="grid c-2-1"><div class="glass pad"><div class="h">${I('exam')} পরীক্ষা<small>OMR · র‍্যান্ডম প্রশ্ন</small></div><table><thead><tr><th>পরীক্ষা</th><th>তারিখ</th><th>অংশ</th><th>গড়</th><th>অবস্থা</th></tr></thead><tbody>${[['মডেল টেস্ট ২','১০ ডিসেম্বর','—','—','আসছে','y'],['মডেল টেস্ট ১','৪ ডিসেম্বর','১০২/১২০','২৭/৪০','শেষ','g'],['অধ্যায় ২ কুইজ','২৮ নভেম্বর','৯৮/১২০','১৬/২০','শেষ','g'],['অধ্যায় ১ কুইজ','২০ নভেম্বর','১১০/১২০','১৩/২০','শেষ','g']].map(e=>`<tr><td><b>${e[0]}</b></td><td class="mu">${e[1]}</td><td>${e[2]}</td><td>${e[3]}</td><td><span class="chip ${e[5]}">${e[4]}</span></td></tr>`).join('')}</tbody></table><span class="btn" style="margin-top:14px">${I('plus')} নতুন পরীক্ষা বানাও</span></div>
+<div class="glass pad"><div class="h">${I('star')} মডেল টেস্ট ১, সেরা ৫</div>${[...ST].sort((a,b)=>a[4]-b[4]).slice(0,5).map((s,k)=>`<div class="tile" style="margin-bottom:8px"><b style="font-size:20px;width:22px">${bn(k+1)}</b><span class="av ${AV[k%4]}">${ini(s[0])}</span><b style="flex:1">${s[0]}</b><b>${bn(40-k*2)}</b></div>`).join('')}</div></div>`;
+PG.qa=()=>`<div class="glass pad"><div class="h">${I('chat')} শিক্ষার্থীদের প্রশ্ন<small>${bn(7)}টি উত্তর বাকি</small></div>${[['রাকিব উদ্দিন','৩.৫ সাবনেট','সাবনেট মাস্ক কীভাবে বের করব?',1,'r'],['তানিয়া আক্তার','৪.৩ ডেটার ধরন','ASCII আর Unicode এর পার্থক্য কী?',3,'y'],['নুসরাত জাহান','২.২ মেমোরি','ক্যাশ মেমোরি কেন দ্রুত?',5,'']].map(q=>`<div class="tile" style="margin-bottom:10px;align-items:flex-start"><span class="av ${q[4]}">${ini(q[0])}</span><div style="flex:1"><b>${q[0]}</b> <span class="mu">· ${q[1]}</span><p style="margin:3px 0">${q[2]}</p></div><span class="mu">${bn(q[3])} ঘণ্টা আগে</span><span class="btn sm">উত্তর দাও</span></div>`).join('')}</div>`;
+PG.live=()=>`<div class="grid c-2-1"><div class="glass pad"><div class="h">${I('live')} লাইভ ক্লাস</div>${[['অধ্যায় ৩ রিভিউ','আজ ৮:০০ রাত','৮৪ জন নিবন্ধিত','y'],['অধ্যায় ৪ সমস্যা সমাধান','১২ ডিসেম্বর','৬১ জন নিবন্ধিত','']].map(l=>`<div class="tile" style="margin-bottom:10px"><span class="av r">${I('live')}</span><div style="flex:1"><b>${l[0]}</b><div class="mu" style="font-size:14px">${l[1]} · ${l[2]}</div></div><span class="btn sm">শুরু করো</span></div>`).join('')}<span class="btn gh" style="margin-top:6px">${I('plus')} নতুন লাইভ</span></div>
+<div class="glass pad"><div class="h">রেকর্ডিং</div><div class="mu">লাইভ শেষ হলে নিজে রেকর্ডিং হিসেবে অধ্যায়ে যোগ হবে।</div></div></div>`;
+PG.set=()=>`<div class="grid c2"><div class="glass pad"><div class="h">${I('gear')} অ্যাপ</div>${[['কোর্স শুধু ওয়েবসাইট থেকে কেনা যায়','অ্যাপে কেনার বাটন নেই',1],['খাতা জমা চালু','শিক্ষক নম্বর দেন',1],['সিম থেকে নম্বর নেওয়া','ফোন অনুমতি দিলে',1],['SMS থেকে কোড নেওয়া','ফোন অনুমতি দিলে',1]].map(x=>`<div class="set"><div><b>${x[0]}</b><small>${x[1]}</small></div><span class="sw on"></span></div>`).join('')}</div>
+<div class="glass pad"><div class="h">${I('users')} শিক্ষক ও অ্যাডমিন</div>${[['আরিফ স্যার','অ্যাডমিন',''],['সালমা ম্যাডাম','শিক্ষক · খাতা দেখেন','y'],['নাজমুল স্যার','শিক্ষক · প্রশ্নোত্তর','g']].map(t=>`<div class="tile" style="margin-bottom:8px"><span class="av ${t[2]}">${ini(t[0])}</span><div style="flex:1"><b>${t[0]}</b><div class="mu" style="font-size:14px">${t[1]}</div></div></div>`).join('')}<span class="btn gh" style="margin-top:6px">${I('plus')} শিক্ষক যোগ</span></div></div>`;
+const _home=PG.home;
+PG.home=()=>_home()+`<div class="glass pad" style="margin-top:16px"><div class="h">${I('spark')} কোথায় বদলালে অ্যাপে কী বদলায়<small>এক জায়গা, এক ফল</small></div>
+<div class="grid c3" style="gap:10px">${[['video','vid','ভিডিও ও নোট যোগ করো','অ্যাপে: অধ্যায়ের পাঠ, ভিডিওর নিচে নোট'],['bank','bank','PDF থেকে প্রশ্ন আনো','অ্যাপে: টপিক বেছে কুইজ ও MCQ'],['check','hw','খাতা দেখো, নম্বর দাও','অ্যাপে: শিক্ষকের মতামত ও নম্বর'],['exam','exam','পরীক্ষা সাজাও','অ্যাপে: পরীক্ষা, OMR, র‍্যাংক'],['live','live','লাইভ ক্লাস ঠিক করো','অ্যাপে: ক্লাস সূচি ও লাইভ রুম'],['chat','qa','প্রশ্নের উত্তর দাও','অ্যাপে: প্রশ্ন করো, উত্তর']].map(x=>`<div class="tile" style="cursor:pointer" onclick="go('${x[1]}')"><span class="av">${I(x[0])}</span><div style="flex:1"><b>${x[2]}</b><div class="mu" style="font-size:13.5px">${x[3]}</div></div></div>`).join('')}</div></div>`;
+const NAV=[['home','ড্যাশবোর্ড','home','আজকের পুরো ছবি'],['stu','শিক্ষার্থী','users','প্রত্যেকের আমলনামা'],['vid','অধ্যায় ও কনটেন্ট','video','ভিডিও, নোট, হোমওয়ার্ক, প্রশ্ন — অধ্যায় ধরে এক জায়গায়'],['bank','প্রশ্ন ব্যাংক','bank','PDF থেকে MCQ'],['hw','খাতা দেখা','check','নম্বর দেওয়া'],['exam','পরীক্ষা ও র‍্যাংক','exam','OMR ও ফল'],['qa','প্রশ্ন-উত্তর','chat','শিক্ষার্থীর প্রশ্ন'],['live','লাইভ ক্লাস','live','সময়সূচি'],['set','সেটিংস','gear','অ্যাপ ও শিক্ষক']];
+let CP='home';
+const TT={prof:['শিক্ষার্থীর আমলনামা','সব কার্যক্রম, ভুল, পরীক্ষা, খাতা এক জায়গায়']};
+function show(p){CP=p;const k=NAV.find(n=>n[0]===(p==='prof'?'stu':p));document.getElementById('ttl').textContent=(TT[p]||[k[1]])[0];document.getElementById('sub').textContent=(TT[p]||[0,k[3]])[1]||k[3];
+ document.getElementById('pages').innerHTML=PG[p]();document.querySelectorAll('#nav .nv').forEach(b=>b.classList.toggle('on',b.dataset.p===(p==='prof'?'stu':p)));window.scrollTo(0,0)}
+const go=p=>show(p);
+document.getElementById('nav').innerHTML=NAV.map(n=>`<button class="nv" data-p="${n[0]}" onclick="go('${n[0]}')">${I(n[2])}<span class="t">${n[1]}</span>${n[0]==='hw'?'<em>২৩</em>':n[0]==='qa'?'<em>৭</em>':''}</button>`).join('');
+document.getElementById('lg').innerHTML=I('book');document.getElementById('sI').innerHTML=I('search');document.getElementById('bell').innerHTML=I('bell')+'<i></i>';
+function th(){const d=document.documentElement.dataset.theme==='dark';document.getElementById('theme').innerHTML=I(d?'sun':'moon')+`<span class="t">${d?'সাদা গ্লাস':'ডার্ক'}</span>`}
+document.getElementById('theme').onclick=()=>{const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'lite':'dark';th()};
+th();
+(()=>{const a=document.createElement('a');a.className='btn sm gh';a.style.cssText='margin:8px 12px;text-decoration:none;justify-content:center';a.textContent='অ্যাপ দেখো';a.href=location.pathname.endsWith('cms.html')?'index.html':'../app/index.html';const t=document.getElementById('theme');t.parentNode.insertBefore(a,t)})();
+const q=location.hash.slice(1);if(q.startsWith('prof')){CUR=+q.split('-')[1]||0;const t=decodeURIComponent(q.split('-')[2]||'');if(t)TAB=t;show('prof')}else show(PG[q]?q:'home');
+if(q.includes('dark')){document.documentElement.dataset.theme='dark';th()}
+</script>
+</body></html>
